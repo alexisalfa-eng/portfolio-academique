@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALFA Essolotié Alexis - Portfolio Académique</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7fc;
+            color: #1e2a3a;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 20, 50, 0.08);
+            padding: 50px 40px;
+            transition: all 0.3s ease;
+        }
+        /* ===== PHOTO DE PROFIL ===== */
+        .photo-container {
+            margin-bottom: 18px;
+        }
+
+        .photo-profil {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #1a5f9e;
+            box-shadow: 0 8px 25px rgba(26, 95, 158, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-profil:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-bottom: 3px solid #1a5f9e;
+            padding-bottom: 30px;
+            margin-bottom: 35px;
+            background: linear-gradient(135deg, #f0f6ff 0%, #ffffff 100%);
+            border-radius: 16px;
+            padding: 40px 30px 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0a2a44;
+            letter-spacing: -0.5px;
+        }
+
+        .header h1 span {
+            color: #1a5f9e;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        .header .etablissement {
+            font-size: 1rem;
+            color: #3a5a78;
+            background: #e8eff9;
+            padding: 6px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .header .accroche {
+            margin-top: 18px;
+            font-size: 1.05rem;
+            color: #2c3e50;
+            max-width: 600px;
+            background: #ffffff;
+            padding: 14px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(26, 95, 158, 0.06);
+            border-left: 4px solid #1a5f9e;
+        }
+
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #0a2a44;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, #1a5f9e, transparent);
+        }
+
+        /* ===== PROJETS ===== */
+        .projet-card {
+            background: #f9fcff;
+            border-radius: 14px;
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            border: 1px solid #e6edf6;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .projet-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(26, 95, 158, 0.08);
+            border-color: #b8d0e8;
+        }
+
+        .projet-card h3 {
+            font-size: 1.25rem;
+            color: #0a2a44;
+            margin-bottom: 6px;
+        }
+
+        .projet-card .tech {
+            display: inline-block;
+            background: #e0ebf7;
+            color: #1a5f9e;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 3px 14px;
+            border-radius: 30px;
+            margin-top: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .projet-card p {
+            margin-top: 10px;
+            color: #2c3e50;
+        }
+
+        /* ===== COMPÉTENCES ===== */
+        .competences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-top: 6px;
+        }
+
+        .competence-item {
+            background: #f9fcff;
+            border: 1px solid #e6edf6;
+            border-radius: 12px;
+            padding: 16px 20px;
+            text-align: center;
+            font-weight: 500;
+            color: #0a2a44;
+            transition: all 0.2s ease;
+        }
+
+        .competence-item:hover {
+            background: #eaf2fc;
+            border-color: #1a5f9e;
+            transform: scale(1.02);
+        }
+
+        .competence-item .icon {
+            display: block;
+            font-size: 1.8rem;
+            margin-bottom: 6px;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            background: #f9fcff;
+            border-radius: 14px;
+            padding: 24px 28px;
+            border: 1px solid #e6edf6;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.98rem;
+            color: #1e2a3a;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-item:hover {
+            color: #1a5f9e;
+        }
+
+        .contact-item .emoji {
+            font-size: 1.4rem;
+        }
+
+        .contact-item a {
+            color: #1a5f9e;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted transparent;
+            transition: border-color 0.2s;
+        }
+
+        .contact-item a:hover {
+            border-bottom-color: #1a5f9e;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6a7e98;
+            border-top: 1px solid #e6edf6;
+            padding-top: 25px;
+        }
+
+        .footer a {
+            color: #1a5f9e;
+            text-decoration: none;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 18px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header .subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.3rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .competences-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .competences-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header">
+            <div class="photo-container">
+                <img src="bg.png" alt="Photo de profil" class="photo-profil">
+            </div>
+            <h1>ALFA <span>Essolotié Alexis</span></h1>
+            <div class="subtitle">Étudiant en Administration Réseau – Bachelor 1</div>
+            <div class="etablissement">🏛️ Ascencia Keyce</div>
+            <div class="accroche">
+                “Passionné par les réseaux et les technologies, je construis mon parcours académique avec rigueur et curiosité.”
+            </div>
+        </header>
+
+        <!-- ===== PROJETS ===== -->
+        <section>
+            <h2 class="section-title">📁 Projet académique</h2>
+
+            <div class="projet-card">
+                <h3>Portfolio académique – Parcours et compétences</h3>
+                <span class="tech">HTML • CSS</span>
+                <p>
+                    Ce portfolio a été conçu pour présenter mon parcours en Bachelor 1 
+                    Administration Réseau à Ascencia Keyce. Il met en avant mes projets, 
+                    mes compétences techniques et mes coordonnées, le tout dans une interface 
+                    web claire et professionnelle.
+                </p>
+            </div>
+
+            <!-- Tu pourras ajouter d'autres projets ici plus tard -->
+        </section>
+
+        <!-- ===== COMPÉTENCES ===== -->
+        <section style="margin-top: 40px;">
+            <h2 class="section-title">🛠️ Compétences</h2>
+
+            <div class="competences-grid">
+                <div class="competence-item">
+                    <span class="icon">🌐</span>
+                    HTML & CSS (bases)
+                </div>
+                <div class="competence-item">
+                    <span class="icon">🎬</span>
+                    Montage vidéo (bases)
+                </div>
+                <div class="competence-item">
+                    <span class="icon">🔧</span>
+                    Administration réseau (en cours)
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section style="margin-top: 40px;">
+            <h2 class="section-title">📬 Contact</h2>
+
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <span class="emoji">📧</span>
+                    <a href="mailto:alexisalfa11@gmail.com">alexisalfa11@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span class="emoji">📱</span>
+                    <span>+228 70078029</span>
+                </div>
+                <div class="contact-item">
+                    <span class="emoji">🐙</span>
+                    <a href="https://github.com/alexisalfa-eng" target="_blank">alexisalfa-eng</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="footer">
+            &copy; 2026 ALFA Essolotié Alexis – Portfolio académique<br />
+            Réalisé avec souffrance et <a href="#">HTML / CSS</a>
+        </footer>
+
+    </div>
+
+</body>
+</html>
